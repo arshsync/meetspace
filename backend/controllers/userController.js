@@ -34,6 +34,7 @@ const publicUser = (user) => ({
 const registerUser = async (req, res) => {
   try {
     const { name, email, password } = req.body;
+  
     const cleanName = typeof name === "string" ? name.trim() : "";
     const cleanEmail = typeof email === "string" ? email.trim().toLowerCase() : "";
 
