@@ -48,38 +48,54 @@ export default function RegisterPage() {
 
   return (
     <div className="flex min-h-screen flex-col overflow-x-hidden bg-[#fbfbfc] font-['Inter',sans-serif] text-[#172033] lg:flex-row">
-      <aside className="flex min-h-155 flex-col justify-between gap-12 bg-[#142038] px-6 py-8 pb-12 text-[#f5f7fb] sm:px-12 sm:py-12 sm:pb-12 lg:min-h-screen lg:w-130 lg:shrink-0">
+      <aside className="flex min-h-155 flex-col justify-between gap-12 bg-[#F4F3EE] px-6 py-8 pb-12 text-[#f5f7fb] sm:px-12 sm:py-12 sm:pb-12 lg:min-h-screen lg:w-130 lg:shrink-0">
         <div className="flex items-center gap-3">
           <img src="/logo.svg" alt="" className="h-10 w-10 rounded-lg" />
-          <span className="font-['Space_Grotesk'] text-[22px] font-medium">
-            MeetSpace
+          <span className="font-['Space_Grotesk'] text-[22px] font-medium text-black">
+            Scribe
           </span>
         </div>
 
         <div className="max-w-105">
-          <p className="font-['Space_Grotesk'] text-4xl font-medium leading-[1.15]">
-            Your next call starts here.
+          <p className="font-['Space_Grotesk'] text-4xl font-medium leading-[1.15] text-black">
+            Your next conversation starts here.
           </p>
-          <p className="mt-4 text-base leading-[1.6] text-[#bcc7dc]">
-            Create an account to talk with others on live audio and video.
+          <p className="mt-4 text-base leading-[1.6] text-black/50">
+            Create an account to chat with others in real time.
           </p>
         </div>
 
         <div
-          aria-hidden="true"
-          className="grid w-full max-w-105 grid-cols-2 gap-2 text-xs"
+          aria-label="Two-user chat preview"
+          className="w-full max-w-105 overflow-hidden rounded-xl text-sm"
         >
-          <div className="flex h-28 items-end rounded-md border-2 border-[#f0b35a] bg-[#2b3b5e] p-2.5">
-            You
-          </div>
-          {["Guest 1", "Guest 2", "Guest 3"].map((guest) => (
-            <div
-              key={guest}
-              className="flex h-28 items-end rounded-md bg-[#243250] p-3"
-            >
-              {guest}
+          <div className="flex items-center gap-3 border-[#40506f] px-4 py-3">
+            <div className="h-9 w-9 ring-2 ring-black/10 rounded-full p-0.5">
+              <img
+                src="https://images.unsplash.com/photo-1659293554631-d7a38642c5e3?q=80&w=1172&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D"
+                className="h-full w-full object-cover rounded-full "
+                alt=""
+              />
             </div>
-          ))}
+            <div>
+              <p className="text-black">Stuti Sharma</p>
+              <p className="text-xs text-[#C15F3C]">Online</p>
+            </div>
+          </div>
+
+          <div className="flex h-60 flex-col gap-3 overflow-y-auto px-4 py-4">
+            <div className="max-w-[80%] self-end rounded-2xl rounded-br-sm bg-[#FFFFFF] px-3 py-2 text-black">
+              Hey! Are you ready for the meeting?
+            </div>
+
+            <div className="max-w-[80%] self-start rounded-2xl rounded-bl-sm bg-[#C15F3C] px-3 py-2 text-[#eef2fa]">
+              Yes, I’m joining in a minute.
+            </div>
+
+            <div className="max-w-[80%] self-end rounded-2xl rounded-br-sm bg-[#FFFFFF] px-3 py-2 text-black">
+              Great! See you there.
+            </div>
+          </div>
         </div>
       </aside>
 
@@ -112,7 +128,7 @@ export default function RegisterPage() {
               type="text"
               autoComplete="name"
               placeholder="Your full name"
-              className="h-11.5 rounded-md border border-[#858d9e] bg-white px-3.5 text-[15px] font-normal focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2450b8]"
+              className="h-10 rounded-xl bg-[#eeeeee] px-3.5 text-[15px] outline-0 hover:bg-[#eaeaea] transition-all"
               name="name"
               value={formData.name}
               onChange={handleChange}
@@ -130,7 +146,7 @@ export default function RegisterPage() {
               type="email"
               autoComplete="email"
               placeholder="you@example.com"
-              className="h-11.5 rounded-md border border-[#858d9e] bg-white px-3.5 text-[15px] font-normal focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2450b8]"
+              className="h-10 rounded-xl bg-[#eeeeee] px-3.5 text-[15px] outline-0 hover:bg-[#eaeaea] transition-all"
               name="email"
               value={formData.email}
               onChange={handleChange}
@@ -148,7 +164,7 @@ export default function RegisterPage() {
               type="password"
               autoComplete="new-password"
               placeholder="Create a password"
-              className="h-11.5 rounded-md border border-[#858d9e] bg-white px-3.5 text-[15px] font-normal focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2450b8]"
+              className="h-10 rounded-xl bg-[#eeeeee] px-3.5 text-[15px] outline-0 hover:bg-[#eaeaea] transition-all"
               name="password"
               value={formData.password}
               onChange={handleChange}
@@ -159,7 +175,7 @@ export default function RegisterPage() {
           <button
             disabled={loading}
             type="submit"
-            className={`mt-1 h-11.5 cursor-pointer bg-[#2450b8] rounded-md text-[15px] font-semibold text-white disabled:opacity-80 disabled:cursor-not-allowed`}
+            className={`mt-1 h-10 cursor-pointer bg-[#C15F3C] rounded-xl text-[15px] text-white disabled:opacity-80 disabled:cursor-not-allowed hover:bg-[#ab5131] transition-all`}
           >
             {loading ? "Creating..." : "Create Account"}
           </button>
@@ -168,7 +184,7 @@ export default function RegisterPage() {
             Already have an account?{" "}
             <Link
               to="/login"
-              className="inline-block px-1 py-3 font-semibold text-[#2450b8] hover:text-[#173a8c] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2450b8]"
+              className="inline-block px-1 py-3 font-semibold text-[#C15F3C] hover:text-[#ab5131]"
             >
               Log in
             </Link>
